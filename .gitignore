@@ -13,7 +13,7 @@ dist-ssr
 *.local
 
 # Private notes (not for the public repo)
-111퍼센트_업무정리.md
+111퍼센트_업무_정리.md
 
 # Editor directories and files
 .vscode/*
@@ -25,3 +25,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# 개인 정보가 포함된 원본 자료 (원티드 이력서 PDF, 업무 정리 등)
+docs/
