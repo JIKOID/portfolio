@@ -18,7 +18,7 @@ export interface ProjectBlueprint {
 // 원티드 이력서와 111퍼센트 업무 정리에 적힌 내용만 사용합니다.
 export const projectBlueprints: Record<string, ProjectBlueprint> = {
   // 111퍼센트
-  '데이터 플랫폼 운영 및 고도화': {
+  '데이터 플랫폼 · BI 대시보드 운영': {
     diagramTitle: '데이터 플랫폼 수집·적재 구성',
     nodes: [
       { title: '게임 이벤트 로그', detail: '이벤트 로그 설계·수집 파이프라인' },
@@ -26,7 +26,7 @@ export const projectBlueprints: Record<string, ProjectBlueprint> = {
       { title: 'BigQuery', detail: '데이터 웨어하우스 적재' },
       { title: 'Redash', detail: '게임별 지표 대시보드' },
     ],
-    orchestration: 'Airflow 배치 스케줄링 / Pub/Sub 데드레터 구독 / 예약 쿼리 Append → Merge / 적재 쿼리 dbt 전환 (진행 중)',
+    orchestration: 'Airflow 배치 스케줄링 / Pub/Sub 데드레터 구독 / 예약 쿼리 Append → Merge',
     outcome: '일간 약 1억 건 · 월간 약 2TB',
     outcomeLabel: 'BigQuery 기반 데이터 웨어하우스 수집 규모',
   },
@@ -43,7 +43,7 @@ export const projectBlueprints: Record<string, ProjectBlueprint> = {
     outcome: '약 19분 → 12분',
     outcomeLabel: 'AppsFlyer 코호트 데이터 수집 소요 시간 약 37% 단축',
   },
-  'Text2SQL · RAG 기반 AI 데이터 분석 고도화': {
+  'Text2SQL 서비스 운영 및 RAG 지식 베이스 구축': {
     diagramTitle: '여러 에이전트가 공유하는 컨텍스트 검색 구조',
     nodes: [
       { title: '컨텍스트 수집', detail: '비즈니스 로직·Few-shot 예제·이벤트 로그·BigQuery 스키마' },
@@ -52,10 +52,34 @@ export const projectBlueprints: Record<string, ProjectBlueprint> = {
       { title: 'Vector Search', detail: '질문 임베딩과 비교·검색' },
       { title: 'Text2SQL 에이전트', detail: '생성 쿼리를 Redash 대시보드에 반영' },
     ],
-    orchestration: '벡터 스토어 업데이트 자동화 / DEV·PROD 분리 / Langfuse 평가 데이터셋 / 카카오 클라우드 Airflow·MLflow·Langfuse',
+    orchestration: '사내 LLM Gateway / 카카오 클라우드 Docker 기반 Airflow·MLflow·Langfuse',
     outcome: '응답 정확도 70% → 90%',
-    outcomeLabel: 'RAG 컨텍스트 통합 이후, RAG 보강으로 생성 쿼리 정답률 약 60% → 약 90%',
+    outcomeLabel: 'Few-shot 예제 확대(19개 → 49개)와 컨텍스트 설명 보강',
     returnPath: '분석에 사용한 쿼리 → 예제 쿼리 컨텍스트에 반영',
+  },
+  '데이터 분석을 위한 RAG 보강 및 자동화 파이프라인 구축': {
+    diagramTitle: 'RAG 보강과 회귀 평가 흐름',
+    nodes: [
+      { title: 'RAG 데이터 수집', detail: '비즈니스 로직·예제 쿼리·게임 공지사항' },
+      { title: '검증 · 보완', detail: '생성 쿼리 정합성 검증 · 베타 피드백 반영' },
+      { title: '벡터 스토어', detail: '업데이트 자동화 (수동 → 일 배치)' },
+      { title: 'Langfuse 평가', detail: '주력 게임 4종 질문·정답 쿼리 데이터셋' },
+    ],
+    orchestration: 'DEV/PROD 테이블·스토리지 분리 / 메타데이터 테이블·컬럼 명세 반영',
+    outcome: '정답률 약 60% → 약 90%',
+    outcomeLabel: 'Text2SQL 생성 쿼리 정답률 (주력 게임 4종 평가 데이터셋 기준)',
+    returnPath: 'RAG 변경 → 평가 데이터셋으로 정답률 정량 비교',
+  },
+  '데이터 파이프라인 dbt 마이그레이션': {
+    diagramTitle: '적재 쿼리의 dbt 모델 전환',
+    nodes: [
+      { title: '대체 방안 검토', detail: 'Gitlab SQL 관리 중단 → 검토 문서·회의로 dbt 결정' },
+      { title: '로컬 검증', detail: 'profiles·project 설정 · Airflow 연동 확인' },
+      { title: '도메인별 프로젝트', detail: 'game · marketing · probability' },
+      { title: '모델 · 테스트', detail: '모델별 테스트 · BigQuery 커스텀 매크로' },
+    ],
+    outcome: '게임 18개 · 마케팅 13개 모델 전환',
+    outcomeLabel: '모델별 테스트 코드로 데이터 품질 검증 자동화 (진행 중)',
   },
   '어뷰징 탐지 배치 파이프라인 구축': {
     diagramTitle: '탐지 이후 알림·제재 확인 처리 흐름',
