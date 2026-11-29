@@ -12,7 +12,7 @@ blog1: https://jaynamm.tistory.com
 blog2: https://iavlog.tistory.com
 ---
 
-안녕하세요 😆   
+안녕하세요!   
 
 **데이터 수집부터 분석과 서비스 활용까지 연결하는 데이터 엔지니어 남정현입니다.**
 
